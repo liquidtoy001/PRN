@@ -5,7 +5,7 @@ description: Build source-grounded, print-first course notes for preview, knowle
 
 # Pre-Review Notes
 
-Version: 0.3.5. Resolve this directory and read `VERSION`
+Version: 0.3.6. Resolve this directory and read `VERSION`
 before starting; disclose which copy is used when multiple installations exist.
 
 Turn scattered course materials into maintainable revision notes whose priorities, worked

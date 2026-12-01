@@ -19,7 +19,7 @@ from review_preferences import FIELDS as REVIEW_FIELDS, validate_review_preferen
 
 SKILL = Path(__file__).resolve().parents[1]
 VOID = {"img", "br", "hr"}
-TAGS = set("section article aside div p h2 h3 h4 ul ol li strong em b i small span a figure figcaption img br hr pre code blockquote table caption thead tbody tr th td details summary sub sup dl dt dd math mrow mi mn mo mfrac msup msub msubsup msqrt mroot mtable mtr mtd mtext munder mover munderover mspace semantics annotation".split())
+TAGS = set("section article aside div p h2 h3 h4 ul ol li dfn strong em b i small span a figure figcaption img br hr pre code blockquote table caption thead tbody tr th td details summary sub sup dl dt dd math mrow mi mn mo mfrac msup msub msubsup msqrt mroot mtable mtr mtd mtext munder mover munderover mspace semantics annotation".split())
 ATTRS = set("id class title lang href src alt width height colspan rowspan scope display xmlns mathvariant stretchy fence separator accent accentunder encoding columnalign rowalign tabindex role aria-label data-k-ids".split())
 IMAGE_SUFFIXES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
 
@@ -43,6 +43,8 @@ def validate_configuration(value: object) -> dict:
         "reading_width": {"standard", "wide"}, "layout_density": {"comfortable", "compact"},
         "theme": {"light", "dark", "auto"}, "self_test": {"none", "folded-qa"},
     }
+    if isinstance(config, dict) and "navigation" in config:
+        choices["navigation"] = {"sections", "section-keywords"}
     expected = set(choices) | {"scope", "deliverables", "answers_initial", "confirmed"}
     if not isinstance(config, dict) or not expected.issubset(config) or set(config) - expected - REVIEW_FIELDS:
         raise ValueError("incomplete or unknown HTML note_configuration; print options are not accepted")
@@ -77,6 +79,9 @@ class Fragment(HTMLParser):
         self.links: list[str] = []
         self.assets: dict[str, Path] = {}
         self.headings: list[tuple[str, str]] = []
+        self.active_heading: str | None = None
+        self.concepts: dict[str, list[tuple[str, str]]] = {}
+        self.nav_indices: dict[str, int] = {}
         self.parts: list[str] = []
         self.questions = 0
         self.evidence = evidence or {}
@@ -130,6 +135,24 @@ class Fragment(HTMLParser):
             self.ids.add(identifier)
         if tag == "h2" and not identifier:
             raise ValueError("h2 requires a stable id for navigation")
+        concept = "concept" in classes
+        inside_answer = any(frame["tag"] == "details" for frame in self.stack)
+        heading = tag == "h2" and not inside_answer
+        if concept:
+            if tag not in {"h3", "h4", "dfn"} or not identifier:
+                raise ValueError("a concept needs a stable id on a visible h3, h4 or dfn")
+            if not self.active_heading or inside_answer or any(
+                frame["tag"] in {"a", "pre", "code", "h2"} for frame in self.stack
+            ):
+                raise ValueError("a concept belongs in visible teaching text after its section heading")
+        if self.stack and self.stack[-1]["in_concept"] and (
+            concept or tag not in {"b", "i", "em", "strong", "small", "span", "sub", "sup"}
+        ):
+            raise ValueError("use the visible concept name as the complete navigation label")
+        if heading or concept:
+            self.nav_indices[identifier] = len(self.nav_indices)
+            attrs["data-nav-index"] = str(self.nav_indices[identifier])
+            attrs.setdefault("tabindex", "-1")
         if tag == "img":
             if not attrs.get("alt", "").strip() or not attrs.get("src"):
                 raise ValueError("image needs a nonempty alt and local src")
@@ -161,7 +184,11 @@ class Fragment(HTMLParser):
             serial += " open"
         self.parts.append(f"<{tag}{serial}>")
         if tag not in VOID:
-            self.stack.append({"tag": tag, "id": identifier, "children": [], "text": [], "summary": ""})
+            self.stack.append({
+                "tag": tag, "id": identifier, "children": [], "text": [], "summary": "",
+                "heading": heading, "concept": concept, "outer_heading": self.active_heading,
+                "in_concept": concept or bool(self.stack and self.stack[-1]["in_concept"]),
+            })
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.handle_starttag(tag, attrs)
@@ -173,10 +200,21 @@ class Fragment(HTMLParser):
             raise ValueError(f"unbalanced closing tag: {tag}")
         frame = self.stack.pop()
         text = "".join(frame["text"]).strip()
-        if tag == "h2":
+        if frame["heading"]:
             if not text:
                 raise ValueError("empty navigation heading")
             self.headings.append((frame["id"], text))
+            self.active_heading = frame["id"]
+        if tag in {"section", "article"}:
+            self.active_heading = frame["outer_heading"]
+        if frame["concept"]:
+            label = " ".join(text.split())
+            if not label:
+                raise ValueError("concept navigation requires a nonempty visible name")
+            terms = self.concepts.setdefault(self.active_heading, [])
+            if any(label == previous for _, previous in terms):
+                raise ValueError(f"duplicate concept name in this section: {label}")
+            terms.append((frame["id"], label))
         if tag == "summary":
             if not text:
                 raise ValueError("empty question")
@@ -206,6 +244,51 @@ class Fragment(HTMLParser):
         if self.config["self_test"] == "folded-qa" and not self.questions:
             raise ValueError("folded-qa selected but no questions were authored")
         return "".join(self.parts)
+
+
+def chapter_navigation(fragment: Fragment, include_terms: bool, title: str, toggle_label: str) -> tuple[str, str, str]:
+    """Build links from the same visible text and target indices as the teaching body."""
+    def link(identifier: str, label: str, kind: str) -> str:
+        index = fragment.nav_indices[identifier]
+        href = quote(identifier, safe="")
+        return f'<a class="{kind}-link" data-nav-index="{index}" href="#{href}">{escape(label)}</a>'
+
+    def unused_id(name: str) -> str:
+        while name in fragment.ids:
+            name += "-"
+        return name
+
+    list_id = unused_id("chapter-links")
+    groups = []
+    indices = []
+    for identifier, heading in fragment.headings:
+        group = link(identifier, heading, "section")
+        indices.append(fragment.nav_indices[identifier])
+        terms = fragment.concepts.get(identifier, []) if include_terms else []
+        if terms:
+            children = []
+            for target, label in terms:
+                indices.append(fragment.nav_indices[target])
+                children.append(f'<li>{link(target, label, "term")}</li>')
+            group += '<ul class="term-links">' + "".join(children) + '</ul>'
+        groups.append(f'<li>{group}</li>')
+
+    listing = f'<ol class="outline-list" id="{list_id}">' + "".join(groups) + '</ol>'
+    if include_terms:
+        listing = (
+            f'<details class="outline-menu" open><summary>{title}<span class="current-name"></span></summary>'
+            f'<label class="key-toggle"><input type="checkbox" checked aria-controls="{list_id}"> {toggle_label}</label>'
+            f'{listing}</details>'
+        )
+    else:
+        listing = f'<strong class="outline-title">{title}</strong>{listing}'
+    # Numeric builder-owned indices also work with JavaScript disabled and arbitrary Unicode fragment IDs.
+    selectors = ['.chapter-outline a[aria-current="location"]']
+    selectors.extend(
+        f'body:has(main [data-nav-index="{i}"]:target) .chapter-outline a[data-nav-index="{i}"]'
+        for i in indices
+    )
+    return listing, ",\n".join(selectors), unused_id("chapter-nav")
 
 
 def build(args: argparse.Namespace) -> Path:
@@ -250,10 +333,15 @@ def build(args: argparse.Namespace) -> Path:
         controls = f'<div class="toolbar" id="qa-controls" hidden><button type="button" data-open="true">{labels[2]}</button><button type="button" data-open="false">{labels[3]}</button></div>'
         enhancement = '<script>const bar=document.getElementById("qa-controls");bar.hidden=false;bar.addEventListener("click",(event)=>{const button=event.target.closest("button[data-open]");if(button){document.querySelectorAll("details.qa").forEach((item)=>{item.open=button.dataset.open==="true";});}});</script>'
     template_bytes = (SKILL / "assets/template.html").read_bytes()
+    show_terms = config.get("navigation", "section-keywords") == "section-keywords" and bool(fragment.concepts)
+    toggle_label = "显示关键词" if zh else "Show keywords"
+    toc, selected_links, nav_id = chapter_navigation(fragment, show_terms, labels[1], toggle_label)
+    nav_script = (SKILL / "assets/navigation.js").read_bytes() if show_terms else b""
     rendered = Template(template_bytes.decode("utf-8")).substitute(
         language="zh-CN" if zh else "en", theme=config["theme"], density=config["layout_density"],
         width=config["reading_width"], title=escape(args.title), skip_label=labels[0], toc_label=labels[1],
-        toc="".join(f'<li><a href="#{quote(key, safe="")}">{escape(label)}</a></li>' for key, label in fragment.headings),
+        toc=toc, nav_id=nav_id, selected_links=selected_links,
+        nav_script=f'<script data-concept-navigation>{nav_script.decode("utf-8")}</script>' if nav_script else "",
         subtitle=f'<p class="boundary">{escape(config["scope"])}</p>' if config.get("show_source_explanations", False) else "",
         controls=controls, body=body, footer=labels[4], enhancement=enhancement,
     ).encode("utf-8")
@@ -278,6 +366,8 @@ def build(args: argparse.Namespace) -> Path:
         "artifacts": {"index.html": digest(rendered), **{name: digest(path.read_bytes()) for name, path in fragment.assets.items()}},
         "scope_note": "Restricted markup, local dependencies and citation syntax only; not semantic or browser QA.",
     }
+    if nav_script:
+        report["inputs"]["navigation_script"] = digest(nav_script)
     if evidence_path:
         report["inputs"]["evidence"] = digest(evidence_bytes)
         report["artifacts"]["evidence.md"] = digest(evidence_bytes)

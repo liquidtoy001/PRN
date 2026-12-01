@@ -106,6 +106,64 @@ class HTMLBuildTests(unittest.TestCase):
         self.assertEqual(len(details), 2)
         self.assertTrue(all("open" in attrs for attrs in details))
 
+    def test_navigation_uses_visible_terms_and_their_own_section(self):
+        from xml.etree import ElementTree
+        from urllib.parse import unquote
+
+        self.note.pop("navigation", None)
+        self.note.update(self_test="none", answers_initial=None)
+        self.content.write_text(
+            '<section><h2 id="first">Regression</h2><p>A <dfn class="concept" id="误差%β">'
+            'residual</dfn> compares an observation with its prediction.</p>'
+            '<section><h2 id="second">Fit</h2><h3 class="concept" id="slope">Mean &amp; loss</h3></section>'
+            '<p><dfn class="concept" id="score">L<sub>min</sub></dfn> is the minimum squared loss. '
+            '[source:S001|section Mean and squared error]</p></section>', encoding="utf-8")
+        for option, expected in ((None, [["residual", "Lmin"], ["Mean & loss"]]), ("sections", [[], []])):
+            with self.subTest(option=option):
+                if option:
+                    self.note["navigation"] = option
+                name = option or "default"
+                result = self.build(name)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                page = (self.root / name / "index.html").read_text(encoding="utf-8")
+                # The generated lists have balanced markup independently of the page's HTML void elements.
+                listing = page.split('<ol class="outline-list"', 1)[1].split('>', 1)[1].split('</ol>', 1)[0]
+                groups = ElementTree.fromstring('<ol>' + listing + '</ol>')
+                labels = [[a.text for a in group.findall('ul/li/a')] for group in groups]
+                self.assertEqual(labels, expected)
+                elements = dict((a["id"], a) for _, a in Elements(page).elements if "id" in a)
+                for link in groups.iter('a'):
+                    target = elements[unquote(link.attrib['href'][1:])]
+                    self.assertEqual(target["data-nav-index"], link.attrib["data-nav-index"])
+                    self.assertEqual(target["tabindex"], "-1")
+                self.assertIn('id="误差%β"', page)
+
+    def test_navigation_rejects_paragraph_aliases_and_unusable_concepts(self):
+        self.note.update(self_test="none", answers_initial=None)
+        heading = '<h2 id="chapter">Model</h2>'
+        term = '<dfn id="r" class="concept">Residual</dfn>'
+        cases = [
+            '<p>' + term + '</p>' + heading,
+            heading + '<p class="concept" id="r">Unrelated paragraph</p>',
+            heading + '<h3 class="concept" id="r"> </h3>',
+            heading + term + '<dfn class="concept" id="another">Residual</dfn>',
+            heading + '<h3 class="concept" id="slope">' + term + '</h3>',
+            '<section>' + heading + '</section><section><p>' + term + '</p></section>',
+        ]
+        for i, body in enumerate(cases):
+            with self.subTest(body=body):
+                self.content.write_text(body + '<p>[source:S001|section Mean]</p>', encoding="utf-8")
+                result = self.build(str(i))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("concept", result.stderr)
+                self.assertFalse((self.root / str(i)).exists())
+        self.note.update(self_test="folded-qa", answers_initial="closed")
+        self.content.write_text(heading + '<details class="qa" id="Q1" data-k-ids="K1"><summary>Predict</summary>'
+                                '<p>' + term + ' [source:S001|section Mean]</p></details>', encoding="utf-8")
+        result = self.build("folded")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("visible teaching", result.stderr)
+
     def test_code_markup_requires_explicit_opt_in(self):
         for name in ("disabled", "legacy"):
             with self.subTest(configuration=name):

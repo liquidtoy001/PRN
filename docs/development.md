@@ -51,7 +51,7 @@ Downloads are local third-party inputs. The manifest specifies expected sizes an
 it does not grant redistribution rights. Never commit those PDFs or private learner state.
 The original HTML fixture in `tests/fixtures/html/` can be used without third-party course data;
 its build command is documented in [v0.2.10 validation record](testing/v0.2.10.md). Current release results
-are in [v0.3.5 validation record](testing/v0.3.5.md).
+are in [v0.3.6 validation record](testing/v0.3.6.md).
 
 ## Prepare a version
 

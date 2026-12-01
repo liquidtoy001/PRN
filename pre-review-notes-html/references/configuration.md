@@ -28,6 +28,7 @@ Use these four tables for the [first-use card](learning-presets.md).
 |---|---|---|
 | Reading width | standard / wide | standard |
 | Density | comfortable / compact | comfortable |
+| Chapter navigation | 章节与关键词 / 仅章节 | sections and keywords for all three presets |
 | Theme | light / dark / auto | light |
 | Visible code | off / explicitly requested code | off; source mechanisms remain explained |
 | Source index | off / on | off |
@@ -46,7 +47,8 @@ Use these four tables for the [first-use card](learning-presets.md).
 Map purpose to `preview/knowledge/exam`, pace to `lightweight/full/exam-cram`, depth to
 `standard-detailed/extended`, paper to `off/reading-list/integrated`, self-test to
 `none/folded-qa`, and review to `automatic/on-request`. Keep storage keys out of the card.
-For same-as-notes answer language store null. On a new non-exam setup, keep source-led / [] /
+Store navigation as `section-keywords` (default) or `sections`. Older configurations remain valid.
+A chapter with no marked concepts has a section outline. For same-as-notes answer language store null. On a new non-exam setup, keep source-led / [] /
 null for the inactive exam fields, and preserve saved custom values when purpose changes.
 
 Do not ask for A4/A5, print margins, LaTeX engine or PDF compilation. Folded questions are

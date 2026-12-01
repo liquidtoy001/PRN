@@ -14,8 +14,15 @@ Apply standalone-teaching.md: group related K IDs into a connected reading seque
 needed prerequisites locally and explain relationships before comparison tables. Use natural
 Chinese prose with canonical terms at first use, rather than switching to English throughout.
 
-Use h2 sections with stable IDs and complete
-teaching paragraphs. The builder derives navigation from those headings. Use figures with
+Name each h2 for the subject taught in that section. Keep a motivating question in the
+opening paragraph when it helps. Use the course's established terms for the chapter index.
+Mark a substantial derivation or method with a named subheading, for example
+`<h3 class="concept" id="ols-slope">最小二乘斜率</h3>`. For a short definition, mark the term
+where the sentence introduces it, for example `<dfn class="concept" id="residual">残差</dfn>`.
+The builder uses the visible name verbatim. Select concepts a learner would look up and
+land at their explanation. Keep workflow cues such as “复算顺序” in the prose. Multiple
+knowledge points can share a passage without each receiving an index entry.
+Use stable IDs on all h2 headings. Use figures with
 alt text, visible captions, sources and reading explanations; tables need meaningful headers.
 The template is structural, not a content quota. Keep audit logs in sidecars.
 Apply note-presentation.md: source indexes and evidence/process introductions default to off.

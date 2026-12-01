@@ -13,6 +13,7 @@
       "paper_enrichment": "reading-list",
       "deliverables": ["html"],
       "reading_width": "standard",
+      "navigation": "section-keywords",
       "layout_density": "comfortable",
       "theme": "light",
       "self_test": "none",

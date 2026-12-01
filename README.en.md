@@ -8,8 +8,8 @@ knowledge consolidation or exam revision**, then choose printable PDF or screen-
 This is an Agent Skill: instructions and supporting tools for an AI agent that can read files
 and create artifacts. It is not a standalone application.
 
-**Current version: [v0.3.5](https://github.com/liquidtoy001/PRN/releases/tag/v0.3.5).**
-v0.3.5 checks whether a reader can work out the next step from the chapter. For example, an attention explanation identifies the query and its source vectors and works one dot product so the reader can calculate the next score. [Release notes](docs/releases/v0.3.5.md)
+**Current version: [v0.3.6](https://github.com/liquidtoy001/PRN/releases/tag/v0.3.6).**
+Choose a keyword in an offline HTML chapter to jump to the definition or derivation and see the matching term highlighted. [Release notes](docs/releases/v0.3.6.md)
 
 The layout defaults to a course handout with a single reading column, bold headings,
 displayed equations and lightly shaded table headers. Each worked subpart keeps its solution
@@ -49,20 +49,30 @@ structure, question frequency or this year's emphasis.
 
 ## Choose an output: PDF or HTML
 
-| Reading context | v0.3.5 package | Skill name |
+| Reading context | v0.3.6 package | Skill name |
 |---|---|---|
-| Printable PDF; optional Markdown / LaTeX | [pre-review-notes-v0.3.5.zip](https://github.com/liquidtoy001/PRN/releases/download/v0.3.5/pre-review-notes-v0.3.5.zip) | pre-review-notes |
-| Offline HTML with optional folded answers | [pre-review-notes-html-v0.3.5.zip](https://github.com/liquidtoy001/PRN/releases/download/v0.3.5/pre-review-notes-html-v0.3.5.zip) | pre-review-notes-html |
+| Printable PDF; optional Markdown / LaTeX | [pre-review-notes-v0.3.6.zip](https://github.com/liquidtoy001/PRN/releases/download/v0.3.6/pre-review-notes-v0.3.6.zip) | pre-review-notes |
+| Offline HTML with keyword navigation and optional folded answers | [pre-review-notes-html-v0.3.6.zip](https://github.com/liquidtoy001/PRN/releases/download/v0.3.6/pre-review-notes-html-v0.3.6.zip) | pre-review-notes-html |
 
 **All three presets work with either entry.** Preview can use PDF; exam revision can use HTML.
 Install either package or both. When requesting both outputs, each keeps its own configuration
 and artifacts.
 
 Use the download links above, or select the appropriate ZIP under Assets on the
-[v0.3.5 Release page](https://github.com/liquidtoy001/PRN/releases/tag/v0.3.5).
+[v0.3.6 Release page](https://github.com/liquidtoy001/PRN/releases/tag/v0.3.6).
 Follow the [beginner installation guide](./USAGE.md).
 The `.sha256` file checks integrity; GitHub's automatic Source code download is the repository
 archive. Neither is the named skill installation ZIP.
+
+### Find a concept in an HTML note
+
+All three presets recommend **sections and keywords**. Open the generated folder’s `index.html` in your browser.
+
+1. Find **In this chapter** in the sidebar. On a phone, tap it to open the outline.
+2. Select a term such as **least-squares slope**. Its entry stays selected and the matching heading or term in the text is highlighted in bold. The derivation or definition is right there. Use your browser’s Back button to return.
+3. Clear **Show keywords** to see just the sections. To generate this simpler outline from the start, tell the agent “Use sections only for navigation.”
+
+![In a Chinese regression note, the selected least-squares slope entry and its matching heading above the derivation](docs/images/html-keyword-navigation.png)
 
 ## Choose the scope and pace
 
@@ -95,7 +105,7 @@ Show all settings and recommendations together for confirmation.
 ```text
 Use pre-review-notes-html with the knowledge consolidation preset and English notes.
 Start with [filename / chapter / page range]. I am confused about [concept or specific difficulty].
-Explain mechanisms, derivations and connections between related concepts. Deliver the entire offline HTML folder.
+Explain mechanisms, derivations and connections between related concepts. Use sections and keywords for navigation. Deliver the entire offline HTML folder.
 Show all settings and recommendations together for confirmation.
 ```
 
@@ -121,7 +131,7 @@ in four visible groups:
 
 1. **Core choices:** purpose, material scope, note language and deliverables.
 2. **Learning options:** pace, depth, papers, practice and time.
-3. **Layout and presentation:** paper size or webpage appearance, density, code, source displays and review.
+3. **Layout and presentation:** paper size or HTML appearance and navigation, density, code, source displays and review.
 4. **Exam settings:** organisational evidence and answer language, visible but inactive for other purposes.
 
 Advanced options remain visible. Accept with "Use this preset and the other recommendations",
@@ -156,18 +166,14 @@ agent should identify the missing step and describe what it actually produced.
 The [original HTML fixture](./tests/fixtures/html/) checks math, images and question structure.
 The [older course example](./examples/stat3007/README.md) is a historical trial.
 
-Actual course trials have concentrated on AI/ML. Cross-domain accuracy and learning gains have
-not been systematically evaluated. All 45 local regression tests passed. Both pages of a Chinese PDF handout were inspected.
-The offline HTML fixture built successfully. Narrow-screen and keyboard checks ran on an earlier candidate.
-See [v0.3.5 validation](docs/testing/v0.3.5.md) for the exact scope. Passing automated tests does not
-establish teaching quality or error-free content; compare generated notes with their sources.
+Actual course trials have concentrated on AI/ML. For v0.3.6 we tested offline keyword navigation with a keyboard, in light and dark themes, and at desktop and phone widths. The [validation record](docs/testing/v0.3.6.md) covers browser checks and both installation packages. Cross-domain accuracy and learning gains still require separate evaluation.
 
 Keep private course materials local. Source slides are excluded from installation packages.
 The [MIT License](./LICENSE) covers project code and original templates, not third-party material.
 
 ## Versions and development
 
-The current version is **v0.3.5**; see [release notes and upgrade guidance](docs/releases/v0.3.5.md).
+The current version is **v0.3.6**; see [release notes and upgrade guidance](docs/releases/v0.3.6.md).
 Use the same skill names when upgrading. Existing course progress remains readable.
 Preserve old outputs and progress before using the new workflow for subsequent chapters.
 Historical chapters are never automatically credited with passing the new review.

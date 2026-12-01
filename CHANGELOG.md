@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.6 — 2026-12-01
+
+Offline HTML chapters now build their keyword outline from named concept headings and inline definitions. Selecting a keyword highlights its matching text. All three presets offer sections and keywords or a sections-only outline. The PDF and HTML packages share the new version number. [Release notes](docs/releases/v0.3.6.md) · [Validation](docs/testing/v0.3.6.md)
+
 ## v0.3.5 — 2026-11-22
 
 Both entries now work the first consequential step from the data at hand and check it again
@@ -55,6 +59,7 @@ Release pages/assets are locally archived, while their Git tags remain.
 
 | Version | Changes |
 |---|---|
+| v0.3.6 | Offline HTML keyword navigation with matching highlighted concepts, keyboard support and a sections-only option. |
 | v0.3.5 | Worked-step and second-pass checks, print handout defaults, stable source IDs and verified artifact reuse. |
 | v0.3.0 | Three purpose presets with one complete intake; standalone teaching, evidence-based exam configuration, paper identity review and automatic second-pass checks. |
 | v0.2.10 | Independent offline HTML entry, optional folded questions, shared-resource drift checks and dual packages. |

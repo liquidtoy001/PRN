@@ -5,7 +5,7 @@ description: Create source-grounded HTML course notes for preview, knowledge con
 
 # Pre-Review Notes HTML
 
-Version: 0.3.5. Resolve this directory and read `VERSION`; disclose the copy used if several
+Version: 0.3.6. Resolve this directory and read `VERSION`; disclose the copy used if several
 exist. All resource paths below are relative to this skill, not to the course workspace.
 This package works independently. Do not load the print entry's configuration, templates,
 state helper or rendering rules. Source PDFs are inputs, not a request to produce a PDF.
@@ -67,7 +67,8 @@ attribution and extraction-completeness review. Keep original files untouched.
 
 Read [references/authoring.md](references/authoring.md) and
 [references/html-workflow.md](references/html-workflow.md). Compose a semantic HTML body
-fragment using `assets/chapter-fragment.html` as an expandable structural example. Explain
+fragment using `assets/chapter-fragment.html` as an expandable structural example. Derive keyword links
+from the visible names of concept subheadings or inline definitions in the teaching text. Explain
 all selected K IDs; source examples and explanations remain visible. Add separate, sourced
 recall/application questions only if `self_test=folded-qa` was confirmed. Use native
 `details`/`summary`; answers must be accessible without a server or JavaScript.

@@ -44,11 +44,111 @@
     @media (max-width:800px) { .shell { display:block; padding:1rem; } nav { margin-bottom:1.5rem; } main { padding:1.25rem; } h1 { font-size:1.6rem; } }
     @media print { .skip, nav, .toolbar { display:none; } body { background:white; color:black; } .shell { display:block; padding:0; } main { border:0; max-width:none; padding:0; } }
   </style>
+  <style data-concept-navigation>
+    :root {
+      --index-ink: #334840;
+      --index-muted: #50645a;
+      --index-line: #bdc9bf;
+      --index-hover: #e1eae2;
+      --index-active: #145444;
+      --index-on-active: #ffffff;
+      --concept-ink: #39290a;
+      --concept-mark: #ffe09b;
+      --index-focus: #984616;
+    }
+    html[data-theme="dark"] {
+      --index-ink: #deebe2; --index-muted: #bbcfc3; --index-line: #576c60; --index-hover: #34483b;
+      --index-active: #a9dec2; --index-on-active: #102b21;
+      --concept-ink: #31240b; --concept-mark: #efce88; --index-focus: #f0be80;
+    }
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --index-ink: #deebe2; --index-muted: #bbcfc3; --index-line: #576c60; --index-hover: #34483b;
+        --index-active: #a9dec2; --index-on-active: #102b21;
+        --concept-ink: #31240b; --concept-mark: #efce88; --index-focus: #f0be80;
+      }
+    }
+    .chapter-outline {
+      position: sticky; top: 1rem; align-self: start; max-height: calc(100dvh - 2rem);
+      min-width: 0; overflow: auto; scrollbar-width: thin; padding: .15rem .42rem .3rem .2rem;
+      font: 0.875rem/1.5 system-ui, "Microsoft YaHei", sans-serif;
+    }
+    .chapter-outline .outline-title, .chapter-outline .outline-menu > summary {
+      margin: 0; color: var(--index-ink); font-size: 1rem; font-weight: 700;
+    }
+    .chapter-outline .outline-menu > summary { cursor: pointer; }
+    .chapter-outline .key-toggle {
+      display: inline-flex; align-items: center; gap: .42rem; min-height: 2rem;
+      font-size: .82rem; color: var(--index-muted); cursor: pointer;
+    }
+    .chapter-outline .key-toggle input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--index-active); }
+    .chapter-outline .outline-list, .chapter-outline .term-links { list-style: none; margin: 0; padding: 0; }
+    .chapter-outline .outline-list > li { margin: 0; padding: .56rem 0 .65rem; border-top: 1px solid var(--index-line); }
+    .chapter-outline .term-links { display: flex; flex-wrap: wrap; gap: .3rem .32rem; margin-top: .3rem; }
+    .chapter-outline .term-links li { margin: 0; padding: 0; max-width: 100%; }
+    .chapter-outline:has(.key-toggle input:not(:checked)) .term-links { display: none; }
+    .chapter-outline .section-link, .chapter-outline .term-link {
+      position: relative; display: inline-block; max-width: 100%; border-radius: .32rem;
+      color: var(--link-ink, var(--index-ink)); background-color: var(--link-bg, transparent);
+      font-weight: var(--link-weight, 500); line-height: 1.45; text-decoration: none;
+      overflow-wrap: anywhere; vertical-align: top;
+    }
+    .chapter-outline .section-link {
+      --link-weight: 680; padding: .23rem .38rem; margin-inline-start: -.12rem; font-size: .94rem;
+    }
+    .chapter-outline .term-link {
+      border: 1px solid var(--link-border, var(--index-line)); padding: .19rem .48rem;
+      color: var(--link-ink, var(--index-muted)); font-size: .82rem;
+    }
+    .chapter-outline a:hover { background-color: var(--link-bg, var(--index-hover)); text-decoration: none; }
+    $selected_links {
+      --link-bg: var(--index-active); --link-ink: var(--index-on-active);
+      --link-weight: 750; --link-border: var(--index-active); --selection-outline: solid;
+    }
+    .chapter-outline a:focus-visible, main .concept:focus-visible {
+      outline: 2px solid var(--index-focus); outline-offset: 3px;
+    }
+    .chapter-outline .current-name { display: none; }
+    main [data-nav-index] { scroll-margin-block-start: clamp(2rem, 7vh, 4.5rem); }
+    main dfn.concept { font-style: normal; color: var(--heading, var(--ink)); font-weight: 650; }
+    main :is(h3, h4).concept { width: fit-content; max-width: 100%; }
+    main .concept:target {
+      color: var(--concept-ink); background-color: var(--concept-mark); font-weight: 750;
+      border-radius: .18em; box-shadow: .14em 0 var(--concept-mark), -.14em 0 var(--concept-mark);
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+    main .concept:target * { color: inherit; font-weight: inherit; }
+    @media (min-width: 781px) {
+      main :is(h2, h3, h4)[data-nav-index] { scroll-margin-block-start: 1.4rem; }
+    }
+    @media (max-width: 780px) {
+      .shell .chapter-outline {
+        position: static; margin: 0 0 .9rem; padding: .4rem .3rem; top: 0;
+        border-block: 1px solid var(--index-line); background: var(--bg);
+        max-height: none; overflow: visible; z-index: 3;
+      }
+      .shell .chapter-outline:has(.outline-menu:not([open])) { position: sticky; }
+      .chapter-outline .outline-menu > summary { width: auto; min-height: 2rem; }
+      .chapter-outline .outline-menu:not([open]) .current-name:not(:empty) {
+        display: inline; margin-inline-start: .65em; color: var(--index-muted); font-size: .78em; font-weight: 550;
+      }
+      .chapter-outline .term-link { min-height: 2rem; padding: .31rem .55rem; }
+      main [data-nav-index] { scroll-margin-block-start: 4.8rem; }
+    }
+    @media (forced-colors: active) {
+      .chapter-outline :is(.section-link, .term-link) {
+        outline: 2px var(--selection-outline, none) Highlight; outline-offset: -2px;
+      }
+      .chapter-outline a:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+      main .concept:target { outline: 2px solid Highlight; outline-offset: 2px; }
+    }
+    @media print { .chapter-outline { display: none; } }
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">$skip_label</a>
 <div class="shell">
-  <nav aria-label="$toc_label"><strong>$toc_label</strong><ol>$toc</ol></nav>
+  <nav id="$nav_id" class="chapter-outline" aria-label="$toc_label" tabindex="-1">$toc</nav>
   <main id="main">
     <header><h1>$title</h1>$subtitle</header>
     $controls
@@ -57,5 +157,6 @@
   </main>
 </div>
 $enhancement
+$nav_script
 </body>
 </html>

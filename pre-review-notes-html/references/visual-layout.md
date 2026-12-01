@@ -15,6 +15,9 @@ narrow phone-sized viewport (about 375 CSS pixels), and zoom text to check reflo
 
 - complete Chinese glyphs, MathML notation, code and long-source-link wrapping;
 - every V ID at normal reading size and full image size, all edges/labels and adjacent captions;
+- click each concept and read the landing line. The selected outline entry and the bold,
+  highlighted term or subheading must show the same name and introduce the explanation.
+  Check direct fragment links, Back and keyboard focus in light and dark themes;
 - headings/anchors, local images and optional external reading links correctly identified;
 - Tab focus and Enter/Space on summaries, answer visibility before/after folding;
 - all-answer controls when enabled, and native answers without JavaScript;
