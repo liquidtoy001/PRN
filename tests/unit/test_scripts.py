@@ -578,7 +578,7 @@ class StateTests(unittest.TestCase):
             self.assertEqual(run_script(*check).returncode, 0)
 
     def test_copied_legacy_state_checks_all_files_under_its_project(self):
-        sample = REPOSITORY / "examples/stat3007/notes/study_state.json"
+        sample = REPOSITORY / "tests/fixtures/stat3007/legacy-state.json"
         data = json.loads(sample.read_text(encoding="utf-8"))
         chapter = data["chapters"][0]
         with tempfile.TemporaryDirectory() as folder:

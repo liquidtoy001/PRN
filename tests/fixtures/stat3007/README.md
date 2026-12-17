@@ -1,5 +1,9 @@
 # STAT3007 local test fixture
 
+`legacy-state.json` is a migrated state used for file lookup and rebuild tests.
+Its artifact paths point to the current examples for the test. The historical
+input digest and review fields describe the original run only.
+
 This fixture stores metadata only. It does not contain or redistribute the course slide PDFs.
 
 - Course page: <https://yenan.github.io/teach/stat3007/index.html>

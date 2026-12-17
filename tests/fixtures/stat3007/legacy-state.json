@@ -35,8 +35,8 @@
       ],
       "input_digest": "1e751d059b41eaac1846a119224b8606dbd20d2bd01011c564310a07f3b29cee",
       "artifacts": [
-        "examples/stat3007/notes/chapter-01-regression-zh.tex",
-        "examples/stat3007/notes/pdf/stat3007-regression-notes-zh.pdf"
+        "examples/regression/regression.tex",
+        "examples/regression/regression.pdf"
       ],
       "qa": {
         "citations": "pass",

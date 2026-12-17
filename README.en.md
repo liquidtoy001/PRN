@@ -5,6 +5,8 @@
 Turn course slides, readings and exercises into standalone study notes. Choose **preview,
 knowledge consolidation or exam revision**, then choose printable PDF or screen-friendly HTML.
 
+**Preview the Chinese examples** · [One-page A4 handout (PDF)](./examples/regression/regression.pdf) · [Nine-section offline notes (HTML download guide)](./examples/regression/README.md)
+
 This is an Agent Skill: instructions and supporting tools for an AI agent that can read files
 and create artifacts. It is not a standalone application.
 
@@ -163,8 +165,7 @@ agent should identify the missing step and describe what it actually produced.
 
 ## Examples and limits
 
-The [original HTML fixture](./tests/fixtures/html/) checks math, images and question structure.
-The [older course example](./examples/stat3007/README.md) is a historical trial.
+The [regression examples](./examples/regression/README.md) use the same four observations. Follow the table in the PDF to calculate the slope and residual by hand. In the HTML notes, select “最小二乘斜率” to revisit the derivation, then expand question 3 to check your answer.
 
 Actual course trials have concentrated on AI/ML. For v0.3.6 we tested offline keyword navigation with a keyboard, in light and dark themes, and at desktop and phone widths. The [validation record](docs/testing/v0.3.6.md) covers browser checks and both installation packages. Cross-domain accuracy and learning gains still require separate evaluation.
 
