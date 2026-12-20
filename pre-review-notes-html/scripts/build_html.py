@@ -14,7 +14,13 @@ import sys
 from urllib.parse import quote, unquote, urlsplit
 from xml.etree import ElementTree
 
-from validate_citations import evidence_sections, find_citations, load_inventory, locator_is_placeholder
+from validate_citations import (
+    check_source_files,
+    evidence_sections,
+    find_citations,
+    load_inventory,
+    locator_is_placeholder,
+)
 from review_preferences import FIELDS as REVIEW_FIELDS, validate_review_preferences, validate_study_time
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -323,6 +329,8 @@ def build(args: argparse.Namespace) -> Path:
             errors.append(f"unknown source id: {ref['id']}")
         if locator_is_placeholder(ref["locator"]):
             errors.append(f"unresolved locator: {ref['id']}")
+    file_checks, file_errors = check_source_files(inventory, citations, getattr(args, "materials_root", None))
+    errors.extend(file_errors)
     if errors:
         raise ValueError("; ".join(errors))
     zh = settings["preferences"]["language"] != "en"
@@ -354,13 +362,17 @@ def build(args: argparse.Namespace) -> Path:
         shutil.copyfile(source, destination)
     (output / "index.html").write_bytes(rendered)
     (output / "configuration.json").write_bytes(configuration_bytes)
-    if evidence_path:
+    # Preview evidence belongs with the private chapter source. Keep the existing
+    # companion handoff for knowledge and exam notes.
+    bundle_evidence = evidence_path is not None and config["purpose"] != "preview"
+    if bundle_evidence:
         (output / "evidence.md").write_bytes(evidence_bytes)
     report = {
         "schema_version": 1, "format": "html", "skill_version": (SKILL / "VERSION").read_text().strip(),
         "static_checks": "pass", "browser_review": "pending", "semantic_review": "pending",
         "teaching_depth_review": "pending", "second_pass_review": "pending",
         "question_count": fragment.questions, "citation_count": len(citations),
+        "source_file_checks": file_checks,
         "inputs": {"content": digest(content_bytes), "configuration": digest(configuration_bytes),
                    "inventory": digest(args.inventory.read_bytes()), "template": digest(template_bytes)},
         "artifacts": {"index.html": digest(rendered), **{name: digest(path.read_bytes()) for name, path in fragment.assets.items()}},
@@ -370,7 +382,8 @@ def build(args: argparse.Namespace) -> Path:
         report["inputs"]["navigation_script"] = digest(nav_script)
     if evidence_path:
         report["inputs"]["evidence"] = digest(evidence_bytes)
-        report["artifacts"]["evidence.md"] = digest(evidence_bytes)
+        if bundle_evidence:
+            report["artifacts"]["evidence.md"] = report["inputs"]["evidence"]
     (output / "build-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return output / "index.html"
 
@@ -380,7 +393,8 @@ def main() -> int:
     for name in ("content", "configuration", "inventory", "output-dir"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--title", required=True)
-    parser.add_argument("--evidence", type=Path, help="private Markdown references keyed by ## note/question-anchor")
+    parser.add_argument("--materials-root", type=Path, help="verify cited paths and available inventory SHA-256 digests")
+    parser.add_argument("--evidence", type=Path, help="Markdown references keyed by ## anchor, kept separate for preview")
     args = parser.parse_args()
     try:
         output = build(args)

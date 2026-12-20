@@ -32,6 +32,13 @@ starting point and trace the edge, axis or region that justifies the first infer
 For a conceptual distinction, use one observation that makes the two interpretations
 predict different outcomes. Let repeated cases occupy less space once the operation is clear.
 
+Give the clue that selects a consequential step before revealing the operation.
+“Take logs” names a method. “The unknown is in the exponent. Divide out the initial
+amount to get the growth factor, then take logs so the exponent becomes a multiplier”
+explains why it works. Keep the intermediate expression that shows the change. For a
+qualitative inference, connect the observation to the conclusion and its limits.
+One worked decision can support several nearby facts.
+
 For example, when a target word attends to two source words, identify whose state is
 the query and which two positions supply keys. Show one query–key dot product before
 giving the score vector. This lets the reader compute the next score and explain why
@@ -70,6 +77,13 @@ the explanation, but names and feature labels alone do not teach the relationshi
 Use the same example/input for a consequential comparison when possible. Say whether one
 concept is a prerequisite, a generalisation, a variant, an approximation, or an alternative;
 do not leave that relationship implicit. Only claim course emphasis from inspected evidence.
+
+Where a rule invites overgeneralisation, vary one condition of the running example.
+Show what stays fixed, which choice changes and how to check. Prefer an existing
+branch, counterexample or figure. Two rules can agree at one input. Showing agreement
+everywhere takes an argument over the domain, whereas one different result disproves
+it. Fold the distinction into the explanation without adding an unrequested quiz.
+Skip invented variations when the evidence cannot support them.
 
 ## Keep the chosen language readable
 

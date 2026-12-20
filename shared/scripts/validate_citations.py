@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from inventory_materials import sha256_file
+
 
 LATEX_CITATION = re.compile(
     r"\\(?P<kind>source|assess)ref\s*\{(?P<id>[^{}]+)\}\s*\{(?P<locator>[^{}]+)\}"
@@ -61,6 +63,47 @@ def load_inventory(path: Path) -> tuple[dict[str, dict[str, Any]], list[str]]:
         else:
             index[identifier] = item
     return index, errors
+
+
+def check_source_files(
+    inventory: dict[str, dict[str, Any]],
+    citations: list[dict[str, str]],
+    materials_root: Path | None,
+) -> tuple[dict[str, str] | None, list[str]]:
+    """Check each cited local file once. Legacy inventories can only verify paths."""
+    if materials_root is None:
+        return None, []
+    checks: dict[str, str] = {}
+    errors: list[str] = []
+    root = materials_root.resolve()
+    for identifier in sorted({ref["id"] for ref in citations} & inventory.keys()):
+        item = inventory[identifier]
+        relative = item.get("path")
+        if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
+            checks[identifier] = "invalid-path"
+            errors.append(f"inventory source {identifier} must have a relative path under the materials root")
+            continue
+        try:
+            target = (root / relative).resolve()
+            if not target.is_relative_to(root) or not target.is_file():
+                checks[identifier] = "missing"
+                errors.append(f"inventory source {identifier} is missing under the materials root")
+                continue
+            expected = item.get("sha256")
+            if expected is None or expected == "":
+                checks[identifier] = "path-only"
+            elif not isinstance(expected, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected.strip()):
+                checks[identifier] = "invalid-sha256"
+                errors.append(f"invalid inventory SHA-256 for {identifier}")
+            elif sha256_file(target) != expected.strip().lower():
+                checks[identifier] = "changed"
+                errors.append(f"SHA-256 mismatch for {identifier}: confirm the edition and review affected citations")
+            else:
+                checks[identifier] = "sha256"
+        except (OSError, RuntimeError, ValueError) as exc:
+            checks[identifier] = "unreadable"
+            errors.append(f"cannot verify inventory source {identifier}: {exc}")
+    return checks, errors
 
 
 def find_citations(text: str, suffix: str) -> list[dict[str, str]]:
@@ -135,7 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("note", type=Path, help="generated .tex, .md or .html note")
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, help="private Markdown claim-to-source companion for citation-free body text")
-    parser.add_argument("--materials-root", type=Path, help="optionally verify inventoried files exist")
+    parser.add_argument("--materials-root", type=Path, help="verify cited paths and available inventory SHA-256 digests")
     parser.add_argument("--allow-empty", action="store_true", help="allow a note with no source references")
     parser.add_argument("--report", type=Path, help="write a JSON validation report")
     return parser
@@ -172,16 +215,8 @@ def main(argv: list[str] | None = None) -> int:
         if locator_is_placeholder(locator):
             errors.append(f"{label} line {location}: unresolved or empty locator for {identifier}")
 
-    if args.materials_root:
-        root = args.materials_root.resolve()
-        for identifier in sorted({citation["id"] for citation in citations if citation["id"] in inventory}):
-            relative = inventory[identifier].get("path")
-            if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
-                errors.append(f"inventory source {identifier} must have a relative path under {root}")
-                continue
-            target = (root / relative).resolve()
-            if not target.is_relative_to(root) or not target.is_file():
-                errors.append(f"inventory source {identifier} is missing under {root}")
+    file_checks, file_errors = check_source_files(inventory, citations, args.materials_root)
+    errors.extend(file_errors)
 
     report = {
         "schema_version": 1,
@@ -190,14 +225,15 @@ def main(argv: list[str] | None = None) -> int:
         "status": "pass" if not errors else "fail",
         "citation_count": len(citations),
         "inline_citation_count": inline_count,
+        "source_file_checks": file_checks,
         "note_sha256": hashlib.sha256(note_bytes).hexdigest(),
         "evidence": str(args.evidence.resolve()) if args.evidence else None,
         "evidence_sha256": hashlib.sha256(evidence_bytes).hexdigest() if args.evidence else None,
         "source_ids": sorted({citation["id"] for citation in citations}),
         "errors": errors,
         "scope_note": (
-            "This validator checks reference syntax and source IDs; it does not prove that every "
-            "factual or assessment claim is cited correctly."
+            "Checks citation syntax and source IDs. With --materials-root, sha256 verifies file "
+            "contents and path-only checks existence. Claim support requires a separate review."
         ),
     }
     if args.report:

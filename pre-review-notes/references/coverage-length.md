@@ -1,5 +1,8 @@
 # Print-note length diagnostic
 
+For book previews use the reading-load check in [textbook-preview.md](textbook-preview.md)
+in place of the slide diagnostic below.
+
 For roughly 100 content-bearing slides, fewer than 10 substantive A4 pages triggers an
 over-compression review. Approximately one note page per ten effective content units is a
 warning baseline, not a minimum or ceiling. Dense mathematics may need substantially more;

@@ -1,0 +1,66 @@
+\documentclass[12pt]{article}
+\usepackage[a5paper,margin=16mm]{geometry}
+\usepackage{booktabs,tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\pagenumbering{roman}
+{\Large Instruments at work}\par
+Field workbook, Blue edition
+
+\section*{Contents}
+0 \quad Reading the clock \dotfill 1\par
+1 \quad Counting on a belt \dotfill 2\par
+2 \quad Measuring length \dotfill 5\par
+Appendix A \quad Further practice \dotfill 6
+\clearpage
+\pagenumbering{arabic}
+\section*{0 \quad Reading the clock}
+Times are elapsed minutes. Two readings at minutes 2 and 4 are two minutes apart.
+\clearpage
+\section*{1 \quad Counting on a belt}
+A counter records one tick per package. It displays two digits from 00 to 99, advancing from 99 to 00 in one tick. It cannot run backwards or be reset during a run. A machine can pass at most ten packages per minute. Its speed need not be constant.
+
+\textbf{Example 1.1.} A display that moves from 98 to 01 in one minute counted three packages: the successive readings are 99, 00 and 01.
+
+\textbf{Run B.} An observer records these readings.\par
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Elapsed minutes & 0 & 2 & 4 & 6 \\
+Counter display & 88 & 96 & 04 & 09 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Find the number of packages in each interval. Explain why none of these three answers admits an extra full revolution.
+
+\textbf{Figure 1.} Plot the cumulative number of packages since minute 0 at the four observation times. Draw only the points justified by the data.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.14cm]
+\foreach \x in {2,4,6} \draw[gray!35] (\x,0)--(\x,25);
+\draw[->] (0,0)--(6.6,0) node[right]{min};
+\draw[->] (0,0)--(0,26) node[above]{packages};
+\foreach \x in {0,2,4,6} \node[below] at (\x,0) {\x};
+\foreach \y in {5,10,15,20,25} {\draw[gray!40] (0,\y)--(6,\y); \node[left] at (0,\y){\y};}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\textbf{Run B continued.} (a) Give the mean throughput over the whole observation in packages per minute. (b) Do the first two interval counts prove that the machine ran at constant speed for those four minutes? Explain.
+
+For a different run the display changes from 96 to 04 in \textbf{twelve} minutes. Give every possible package count and decide whether the readings alone determine a unique count.
+
+\textbf{Logbook.} Complete the two numbered rules for a display that decreases once between readings (no additional revolutions).
+\begin{enumerate}
+\item \rule{8cm}{.35pt}
+\item \rule{8cm}{.35pt}
+\end{enumerate}
+\clearpage
+\section*{Notes}
+\clearpage
+\section*{2 \quad Measuring length}
+A ruler marked in millimetres is used to measure package lengths.
+\clearpage
+\section*{Appendix A \quad Further practice}
+A different machine uses a three-digit counter. Find all possible counts in a day.
+\end{document}

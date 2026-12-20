@@ -78,7 +78,8 @@ when the visual form changes.
 
 ## Worked examples and official solutions
 
-- Prefer the learner's own worksheet, assignment, sample-paper, or past-paper problem.
+- For book previews use the selected chapter's own examples and inline tasks first.
+  Otherwise prefer the learner's worksheet, assignment, sample-paper or past-paper problem.
 - Preserve the essential original wording privately when needed for practice, but avoid long
   third-party quotations in anything intended for public distribution.
 - Solve independently first. Then compare with the official solution to calibrate notation,

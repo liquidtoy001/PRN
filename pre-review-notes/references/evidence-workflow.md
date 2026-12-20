@@ -24,6 +24,12 @@ permission.
 Run `inventory_materials.py` before substantial research. The inventory records a stable
 source ID, relative path, byte size, SHA-256 digest, inferred role, and available PDF metadata.
 Role inference is only a routing hint and must not be presented as a verified course fact.
+When the original files are available, pass their inventory root as `--materials-root`
+to the citation validator or HTML builder. It checks cited files including companion
+references. In `source_file_checks`, `sha256` means the bytes match, `path-only` means
+no digest was supplied, and a null report field means no root was provided. A mismatch
+requires checking the intended edition before refreshing the inventory and reviewing
+affected work. Never regenerate the inventory merely to make a mismatch disappear.
 The inventory also groups byte-identical files without merging their IDs. For assessment
 sources, follow `exam-review.md` to inspect full-content identity and question overlaps;
 different hashes and filename years are insufficient to establish distinct papers.

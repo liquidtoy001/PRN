@@ -1,11 +1,11 @@
 ---
 name: pre-review-notes-html
-description: Create source-grounded HTML course notes for preview, knowledge consolidation or exam revision, with optional collapsible self-test answers and offline assets. Use with supplied slides, readings or exercises when the learner requests HTML study notes. Not for print-first PDF or LaTeX notes; those belong to pre-review-notes.
+description: Create offline HTML course notes from textbooks, workbooks, slides, readings or exercises, with optional collapsible self-test answers. Use for HTML preview, knowledge consolidation or exam revision. Use pre-review-notes for print-first PDF or LaTeX notes.
 ---
 
 # Pre-Review Notes HTML
 
-Version: 0.3.6. Resolve this directory and read `VERSION`; disclose the copy used if several
+Version: 0.3.7. Resolve this directory and read `VERSION`; disclose the copy used if several
 exist. All resource paths below are relative to this skill, not to the course workspace.
 This package works independently. Do not load the print entry's configuration, templates,
 state helper or rendering rules. Source PDFs are inputs, not a request to produce a PDF.
@@ -22,6 +22,8 @@ The default chapter must be readable without the earlier chat or slides.
 Follow the [first-use conversation](references/learning-presets.md) using every row and
 alternative in the [configuration card](references/configuration.md). Show the whole card
 once, including inactive rows. On resume, ask only about missing or changed choices.
+For book previews, apply [textbook-preview.md](references/textbook-preview.md) before
+settling scope and when checking the final teaching page.
 
 All presets default to no extra self-test. Source exercises remain explained examples and
 within-scope teaching stays complete, including preview, subject to active-assessment restrictions.
@@ -73,10 +75,12 @@ all selected K IDs; source examples and explanations remain visible. Add separat
 recall/application questions only if `self_test=folded-qa` was confirmed. Use native
 `details`/`summary`; answers must be accessible without a server or JavaScript.
 
-Build with `scripts/build_html.py` using the confirmed configuration and inventory. It bundles
-local images, applies this entry's template and checks restricted markup, links, references
-and choices; it does not generate content or certify semantic completeness. A successfully
-built page is not a browser review. No PDF compilation or print-page count is required here.
+Build with `scripts/build_html.py` using the confirmed configuration, inventory and
+`--materials-root` when the original files are available. For book previews pass the
+private citation map with `--evidence`. Follow [citation-format.md](references/citation-format.md).
+The builder bundles local images, applies this entry's template and checks restricted
+markup, links, references and choices. Review the teaching content and open the finished
+page in a browser separately. No PDF compilation or print-page count is required here.
 
 ## Review, deliver, resume
 
@@ -85,7 +89,7 @@ recompute examples and compare conditions, figures and citations. Read
 [references/second-pass-review.md](references/second-pass-review.md) after drafting: notify
 the learner and automatically check every selected K ID and included question/subpart,
 including folded answers when requested, then read the continuous chapter for prerequisite
-gaps and broken transitions. Try a consequential next step with its result hidden and check
+gaps and broken transitions. Hide a method hint and its result to check the choice. Check
 similar questions against their distinct demands. Record actual findings with
 `assets/second-pass-template.md`, repair explanations and rebuild affected outputs. Read
 [references/visual-layout.md](references/visual-layout.md) and fill `assets/review-template.md`

@@ -1,14 +1,21 @@
 # LaTeX and PDF workflow
 
-Use this workflow whenever a compiled PDF is requested. Keep the editable source beside the
-PDF unless the learner explicitly asks for PDF only.
+Use this workflow whenever a compiled PDF is requested. Keep the editable source beside
+the PDF unless the learner declines it or the resolved preset is PDF-only preview.
+
+For PDF-only preview, build in a private work area such as
+`archive/preview/<edition>/<chapter>/`, including the
+source, assets and QA. Keep course-wide state and ledgers at the edition level and
+use the project root for artifact paths. Put only the verified chapter PDFs in the
+reading folder. Check links and hashes at their final paths. Respect existing saved
+paths; do not clear folders or move prior work without the learner's instruction.
 
 ## 1. Compile deterministically
 
 Run from the skill directory or pass an absolute script path:
 
 ```text
-python scripts/build_note.py path/to/chapter.tex --output-dir output/pdf
+python scripts/build_note.py path/to/chapter.tex --output-dir <build-directory>
 ```
 
 Final builds reject unresolved template slots by default, including in literal local

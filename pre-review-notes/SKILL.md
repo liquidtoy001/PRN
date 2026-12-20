@@ -1,11 +1,11 @@
 ---
 name: pre-review-notes
-description: Build source-grounded, print-first course notes for preview, knowledge consolidation or exam revision in PDF, editable LaTeX or Markdown. Use with the learner's slides, exercises and assessment materials. For interactive HTML notes or collapsible answers use pre-review-notes-html instead; not for generic explanations without course material.
+description: Build print-first course notes from textbooks, workbooks, slides, exercises or assessment materials. Use for preview, knowledge consolidation or exam revision in PDF, editable LaTeX or Markdown. Use pre-review-notes-html for interactive HTML or collapsible answers. Requires supplied course material.
 ---
 
 # Pre-Review Notes
 
-Version: 0.3.6. Resolve this directory and read `VERSION`
+Version: 0.3.7. Resolve this directory and read `VERSION`
 before starting; disclose which copy is used when multiple installations exist.
 
 Turn scattered course materials into maintainable revision notes whose priorities, worked
@@ -60,6 +60,10 @@ Follow the [first-use conversation](references/learning-presets.md) using every 
 alternative in the [configuration card](references/configuration.md). Show the whole card
 once, including inactive rows. On resume, ask only about missing or changed choices.
 
+For book previews, apply [textbook-preview.md](references/textbook-preview.md) before
+settling scope. For PDF-only preview use a private work directory for the inventory,
+state, reviews and builds shown below; reserve the reading folder for chapter PDFs.
+
 Purpose selects the teaching route. Mode selects scope/time: 先做一章 (`lightweight`), 分章完成课程
 (`full`), 限时冲刺 (`exam-cram`). Read [references/modes.md](references/modes.md). All presets
 retain source examples, full within-scope teaching and review; additional practice defaults
@@ -89,7 +93,7 @@ scripts so generated files remain in the learner's project.
 When filesystem execution is available, run:
 
 ```text
-python scripts/inventory_materials.py <materials-directory> --output output/materials.json
+python scripts/inventory_materials.py <materials-directory> --output <work-directory>/materials.json
 ```
 
 Use the resulting source IDs as the citation ledger. Inspect any `needs_ocr` or
@@ -149,8 +153,9 @@ invented textbook analogues. Use:
 
 Read [references/authoring.md](references/authoring.md) while drafting. Every assessment
 claim and non-trivial sourced claim must carry a stable source ID and locator.
-When the learner requests citation-free body text, put those mappings in evidence.md using
-references/citation-format.md and pass it to the citation validator.
+For book previews or when the learner requests citation-free text, use evidence.md
+for precise source mappings as described in references/citation-format.md. Pass it
+to the citation validator. Keep requested visible citations and required attribution.
 
 When flashcards or quizzes are selected in the confirmed configuration, read
 [references/active-learning.md](references/active-learning.md). Generate a separate learning
@@ -174,14 +179,16 @@ After the draft exists, read [references/second-pass-review.md](references/secon
 Notify the learner that the automatic second pass is starting, then check every in-scope K ID
 and question/subpart against the final note. Use `assets/second-pass-template.md`, repair
 omissions and non-responsive explanations, read the chapter continuously for prerequisite
-gaps and broken transitions, try a consequential next step with its result covered,
+gaps and broken transitions, hide a method hint and its result to check the choice,
 and check similar questions against their distinct demands. Rebuild affected outputs. Explicitly deferred
 reviews remain pending. Question checking does not require printing questions in the note.
 
-Run the citation validator when local files are available:
+Validate citations against the selected inventory and original materials directory.
+Add `--evidence <evidence.md>` when using a companion. If files are unavailable,
+omit `--materials-root` and report the unchecked source identity.
 
 ```text
-python scripts/validate_citations.py <note-file> --inventory output/materials.json
+python scripts/validate_citations.py <note-file> --inventory <inventory.json> --materials-root <materials-directory> --report <citation-report.json>
 ```
 
 Independently recompute or re-derive worked examples. Compare with official solutions only
@@ -199,8 +206,10 @@ compiler exit and structural check do not by themselves prove the page layout is
 
 ### 7. Deliver and update state
 
-Deliver the chapter source and every requested rendered artifact. State the note language,
-mode, source boundary, highest-value supported pattern, capacity status, and the concrete
+For PDF-only preview, deliver one PDF per chapter and retain the editable source
+privately. Otherwise deliver the chapter source and requested rendered artifacts
+unless the learner opts out of source files. State the note language, mode,
+source boundary, highest-value supported pattern, capacity status, and the concrete
 quality ceiling for this artifact. Immediately append one record to `usage-ledger.jsonl` with
 `scripts/usage_ledger.py`: prefer provider-reported usage; otherwise record a labelled partial
 estimate or an explicit unavailable reason. Monetary cost requires a dated user/provider

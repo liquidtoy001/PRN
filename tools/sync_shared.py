@@ -9,6 +9,7 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 SKILLS = ("pre-review-notes", "pre-review-notes-html")
 SHARED_FILES = (
     "references/learning-presets.md",
+    "references/textbook-preview.md",
     "references/coverage-and-depth.md",
     "references/standalone-teaching.md",
     "references/exam-review.md",

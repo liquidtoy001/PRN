@@ -32,13 +32,15 @@ Whole chapter or sampled range read without the chat/slides: [actual scope]
 | [precise note location] | [local explanation, not merely a glossary link] | [what follows from what; shared example when useful] | [actual observation] | [pass/fail/pending] |
 
 Visible code setting and compliance: [include_code; actual listings/pseudocode checked]
-Next step attempted from the visible text/figure: [location, input, independent result, missing hint and recheck if needed]
-Details removed during revision, when applicable: [point, source or prior location, retained location or scope rationale]
+Decision with method hint and answer hidden: [location, prior clue, choice and reason, predicted result, repair and retry]
+One changed condition or limit of the inference: [what changes, what stays fixed and why, independent check or limitation]
+Revision comparison if applicable: [prior and new locations, useful table/step/condition retained or replaced, remaining tradeoff]
 Answer-language snippet placement: [eligible prose demands; no redundant calculation/choice translations]
 Reading quality verdict: [separate from K/Q coverage; partial or unresolved gaps stay explicit]
 
 ## Reconciliation and delivery
 
+Book preview if applicable: [edition and boundary rechecked, required actions vs observed answers, worked examples and supplementary explanations counted separately]
 K denominator / reviewed / passed / pending / failed: [counts, merged/excluded IDs separate]
 Q denominator / reviewed / passed / pending / failed: [canonical subparts; variants explicit]
 Newly found omissions from source-to-note reading: [IDs and resolution]

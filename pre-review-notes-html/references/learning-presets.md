@@ -24,6 +24,10 @@ past paper or a programming lab does not determine purpose, practice or code pre
 
 ### Preview changes the teaching route, not the coverage requirement
 
+For textbook and workbook previews read [textbook-preview.md](textbook-preview.md)
+before proposing scope. Use the existing scope row for edition, chapter title and
+practice boundary. Reapply its source-to-artifact checks after drafting.
+
 Build the chapter around prerequisites -> the lesson's motivating problem -> core concepts
 and a small running example -> how the ideas connect -> points to notice during the lesson.
 Explain unfamiliar vocabulary before it carries an argument. State lesson watch-points as

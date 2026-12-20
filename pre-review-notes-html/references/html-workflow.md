@@ -6,12 +6,20 @@ The bundled builder accepts a restricted, non-executable HTML/MathML fragment. I
 titles/navigation and rejects scripts, event handlers, inline CSS, embedded documents,
 remote assets, missing images, escaping paths, duplicate IDs and broken local anchors.
 This is a controlled authoring subset, not a general-purpose hostile-HTML sanitizer.
-For an explicitly requested citation-free body, use the optional `--evidence` companion
-described in citation-format.md. Preserve attribution required for reused images or quotations.
+For book previews or a requested citation-free body, add `--evidence evidence.md` to
+the command below. Follow [citation-format.md](citation-format.md) for the exact anchors.
+Preserve requested visible citations and required image or quotation attribution.
+In preview mode, keep the evidence file beside the private source and save its path
+in local study state. The reading folder contains its digest only. In other presets
+a supplied evidence file is bundled. Review configuration and companion files before
+any wider sharing.
+Use `--materials-root` with the inventory's original directory. If unavailable, omit
+the flag and disclose that the source files could not be rechecked.
 
 ```text
 python scripts/build_html.py --content <chapter-body.html> \
   --configuration <confirmed-html-configuration.json> --inventory <materials.json> \
+  --materials-root <materials-directory> \
   --title <chapter-title> --output-dir output/html/chapter-01/build-001
 ```
 

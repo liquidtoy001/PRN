@@ -34,13 +34,18 @@ Record the actual locations checked and any repaired breakpoints. A sampled read
 partial, even when all isolated K/Q checks pass. Do not backfill a readability pass for an
 older artifact whose review did not inspect continuity.
 
-At a consequential worked step, cover the next line and attempt it using only the preceding
-text or figure. Record the input you could locate, the operation you chose, the result
-and where an extra hint was needed. For a qualitative section, trace the evidence for the
-next inference instead. If it breaks, repair the preceding explanation and retry. This is
-an author's reading check; record learner performance only when a learner actually tries it.
-On revision, reconcile removed examples, conditions and useful shortcuts with the selected
-sources and K IDs. Restore a lost detail where the reader would use it.
+At a consequential decision, hide the local method hint and result. Using only the
+preceding text or figure, locate the clue for choosing the operation or inference.
+Then vary one relevant condition or use a nearby counterexample. Record the clue,
+prediction, reason and check in the private reading review. Following a supplied
+method only tests execution. If the source supports only one case, trace what the
+evidence permits and where the inference stops. Repair a missing clue in the teaching
+text and retry. Keep this author check separate from measured learner performance.
+
+On revision compare the same difficult passage in both artifacts. Check whether a
+table, annotation, condition, intermediate equality or useful shortcut has lost its
+teaching function. Restore it or show how its replacement lets the reader make the
+same inference. Cut repeated narration before trading away a useful example.
 
 Check that source code has not leaked into a code-off chapter, including implementation
 identifiers and code-like pseudocode that replace an explanation. Keep mathematical notation
@@ -49,6 +54,10 @@ teaching and do not repeatedly interrupt it. `qa.teaching_depth` requires both l
 and this continuous-reading check, with unresolved prerequisite gaps recorded explicitly.
 
 ## Review every included question and explanation
+
+For a textbook preview, follow [textbook-preview.md](textbook-preview.md).
+Start with every required source action, even if absent from the draft. Record what
+the reader can actually see at the final location separately from your own solution.
 
 Use stable Q IDs for source questions/subparts and any explicitly requested generated
 questions. Review the question even when only its knowledge is included in the student note:
