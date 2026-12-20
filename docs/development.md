@@ -51,7 +51,18 @@ Downloads are local third-party inputs. The manifest specifies expected sizes an
 it does not grant redistribution rights. Never commit those PDFs or private learner state.
 The original HTML fixture in `tests/fixtures/html/` can be used without third-party course data;
 its build command is documented in [v0.2.10 validation record](testing/v0.2.10.md). Current release results
-are in [v0.3.6 validation record](testing/v0.3.6.md).
+are in [v0.3.7 validation record](testing/v0.3.7.md).
+
+## Check a textbook preview
+
+Use the [original chapter trial](../tests/fixtures/preview/ACCEPTANCE.md) for separate
+PDF and offline HTML sessions. Keep the review criteria outside the generating session.
+Run the citation validator and the HTML builder with `--materials-root` pointing to the
+directory used during inventory. The report distinguishes a matching SHA-256, a legacy
+path-only check and an unchecked source. Inspect the underlying claim separately.
+
+For HTML previews, store the `--evidence` input with the chapter source. The output report
+contains its digest. Knowledge and exam builds continue to include a supplied companion.
 
 ## Prepare a version
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.7 — 2026-12-20
+
+Both skills check the edition, chapter boundaries, worked examples and cross-page tasks in textbook previews. Worked decisions now include the reason for a method and a check under a changed condition. The citation tools verify available source hashes when given the materials directory. HTML previews keep the evidence file with the private chapter source. [Release notes](docs/releases/v0.3.7.md) · [Validation](docs/testing/v0.3.7.md)
+
 ## v0.3.6 — 2026-12-01
 
 Offline HTML chapters now build their keyword outline from named concept headings and inline definitions. Selecting a keyword highlights its matching text. All three presets offer sections and keywords or a sections-only outline. The PDF and HTML packages share the new version number. [Release notes](docs/releases/v0.3.6.md) · [Validation](docs/testing/v0.3.6.md)

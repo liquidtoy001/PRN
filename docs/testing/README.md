@@ -36,6 +36,8 @@ v0.3.5 的正文试跑使用同一份[自编材料](../../tests/fixtures/review/
 
 v0.3.6 的[验证记录](v0.3.6.md)覆盖 HTML 关键词跳转、离线浏览和两个安装包的核验。
 
+v0.3.7 使用[自编教材和验收说明](../../tests/fixtures/preview/ACCEPTANCE.md)测试教材预习。分别从原文生成 PDF 和离线 HTML，并在修订后重测 HTML。[验证记录](v0.3.7.md)包含章号错位、跨页任务、方法选择、文件替换和独立安装包的检查结果。
+
 使用本地 STAT3007 测试资料时，先确认 33 个第三方 PDF 位于 Git 忽略的
 `test-data/stat3007/slides/`，再离线校验 manifest：
 
